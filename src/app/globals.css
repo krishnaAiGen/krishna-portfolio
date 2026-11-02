@@ -1,0 +1,129 @@
+/* ── Tokens: Forest accent × Mist palette (light) ── */
+:root {
+  --bg: #eef2f6;
+  --bg-2: #e4ebf2;
+  --bg-3: #d6e0ea;
+  --ink: #0f1722;
+  --ink-2: #2a3444;
+  --ink-3: #5b667a;
+  --ink-4: #93a0b2;
+  --rule: #d0dae6;
+  --rule-2: #dce5ef;
+  --paper: #f7fafd;
+  --paper-hi: #ffffff;
+
+  --accent: oklch(52% 0.14 150);
+  --accent-2: oklch(68% 0.14 180);
+  --accent-fg: #ffffff;
+  --ok: oklch(55% 0.14 150);
+  --warn: oklch(65% 0.15 70);
+  --err: oklch(55% 0.2 25);
+
+  --shadow-1: 0 1px 0 rgba(15, 23, 34, 0.04), 0 2px 6px rgba(15, 23, 34, 0.04);
+  --shadow-2: 0 1px 0 rgba(15, 23, 34, 0.05), 0 10px 30px -12px rgba(15, 23, 34, 0.18);
+
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 16px;
+
+  --font-serif: var(--font-instrument-serif), 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-ui: var(--font-inter), 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
+
+  --spring: cubic-bezier(.22, 1.2, .36, 1);
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ── Obsidian (dark) ── */
+[data-theme="dark"] {
+  --bg: #12110f;
+  --bg-2: #1a1815;
+  --bg-3: #22201c;
+  --ink: #f3ece0;
+  --ink-2: #d8d1c3;
+  --ink-3: #a39c8d;
+  --ink-4: #6e6858;
+  --rule: #2e2b25;
+  --rule-2: #26231e;
+  --paper: #1a1815;
+  --paper-hi: #211e1a;
+  --accent: oklch(68% 0.14 150);
+  --accent-2: oklch(75% 0.12 180);
+  --shadow-1: 0 1px 0 rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-2: 0 1px 0 rgba(0, 0, 0, 0.4), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; }
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--r);
+  font: 500 13px/1 var(--font-ui);
+  letter-spacing: -0.01em;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .18s var(--spring), background .18s var(--ease),
+              border-color .18s var(--ease), box-shadow .18s var(--ease);
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--paper-hi);
+  border-color: color-mix(in oklab, var(--ink) 25%, var(--rule));
+  box-shadow: var(--shadow-1);
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn.ghost { background: transparent; border-color: transparent; }
+.btn.ghost:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.btn.icon { padding: 8px; }
+.btn.sm { padding: 6px 10px; font-size: 12px; }
+
+/* ── Links that should feel like prose links ── */
+.plink {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in oklab, var(--accent) 35%, transparent);
+  transition: border-color .18s var(--ease);
+}
+.plink:hover { border-bottom-color: var(--accent); }
+
+/* ── Nav underline on hover ── */
+.navlink {
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color .18s var(--ease);
+}
+.navlink:hover { color: var(--ink); }
+
+/* ── Entry row hover ── */
+.entry { transition: background .18s var(--ease); }
+.entry:hover { background: color-mix(in oklab, var(--ink) 3%, transparent); }
+
+@media print {
+  header, .no-print { display: none !important; }
+  html, body { background: #fff; color: #000; }
+}

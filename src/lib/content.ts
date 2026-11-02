@@ -2,7 +2,7 @@
 
 export const PROFILE = {
   name: "Krishna Yadav",
-  tagline: "Founding AI Engineer — multi-agent systems, RAG, and federated learning",
+  tagline: "Founding AI Engineer · Multi-agent systems, RAG, and federated learning",
   location: "Gurgaon, India",
   email: "krishna.nitkkr1@gmail.com",
   github: "https://github.com/krishnaAiGen",
@@ -16,7 +16,7 @@ export const HIGHLIGHTS = [
   { value: "4+ yrs", label: "Building production AI" },
   { value: "600+", label: "Citations" },
   { value: "~45×", label: "AI editing cost cut" },
-  { value: "A*", label: "AAAI · INFOCOM · ICDM · NeurIPS" },
+  { value: "A*", label: "NeurIPS, AAAI, ICDM, INFOCOM" },
 ];
 
 export const NAV = [
@@ -36,9 +36,9 @@ export const EXPERIENCE = [
     where: "Remote",
     when: "April 2026 – Present",
     bullets: [
-      "Built a **multi-agent peer-review pipeline** — 4 specialist reviewers plus a meta-reviewer over venue-aware RAG — returning a full, citation-grounded paper review in **under 5 minutes**.",
+      "Built a **multi-agent peer-review pipeline** (4 specialist reviewers plus a meta-reviewer over venue-aware RAG) returning a full, citation-grounded paper review in **under 5 minutes**.",
       "Benchmarked it against the field-standard single-agent baseline on 50 ICLR submissions: **~63% more distinct review points** per paper and **20% lower score-prediction error**. Accepted at NeurIPS AI4Science 2026.",
-      "Shipped a **real-time collaborative LaTeX editor** with an agentic AI co-author — Yjs CRDTs over WebSockets, plus a ReAct loop for interactive edits and a parallel planner for document-wide revisions.",
+      "Shipped a **real-time collaborative LaTeX editor** with an agentic AI co-author: Yjs CRDTs over WebSockets, plus a ReAct loop for interactive edits and a parallel planner for document-wide revisions.",
       "Cut AI editing cost **~45×** by replacing full-file rewrites on frontier models with a tolerant unified-diff format on open-source models, at a ~98% first-try apply rate.",
     ],
     stack: "Next.js · TypeScript · Yjs · FastAPI · PostgreSQL · Redis · AWS · Docker · OpenRouter · LangSmith",
@@ -51,7 +51,7 @@ export const EXPERIENCE = [
     when: "May 2024 – November 2025",
     bullets: [
       "Led a team of three building **production conversational AI** for the Polkadot ecosystem: hybrid BM25 + semantic RAG, text-to-SQL over on-chain data, guardrails, and a ReAct loop. Small Language Models cut response time **2×**.",
-      "Architected an **autonomous multi-agent delegate system** for governance — proposal success rates up **40%**, manual effort down **4×**.",
+      "Architected an **autonomous multi-agent delegate system** for governance, lifting proposal success rates **40%** and cutting manual effort **4×**.",
       "Built GPU-accelerated controllers for constrained LLM generation: **3× fewer conversational turns** and 2× better token utilization across LLaMA 7B, Mistral 7B, and Phi-3.",
     ],
     stack: "Python · LangChain · RAG · Fine-tuning · PostgreSQL · AWS · Ollama · Sentry",
@@ -86,60 +86,75 @@ export const RESEARCH = [
     where: "Remote, Taiwan",
     when: "June 2021 – Present",
     bullets: [
-      "Federated learning and AI security — adaptive reparameterization, vertical FL, machine unlearning, data-poisoning attacks, and phishing detection. Published at **INFOCOM**, **IEEE ICDM**, and **AAAI** workshops (all rank A*), and in *Computers & Security* (IF 5.6) and *Computer Communications* (IF 5.0).",
+      "Federated learning and AI security: adaptive reparameterization, vertical FL, machine unlearning, data-poisoning attacks, and phishing detection. Published at **INFOCOM**, **IEEE ICDM**, and **AAAI** workshops (all rank A*), and in *Computers & Security* (IF 5.6) and *Computer Communications* (IF 5.0).",
       "Headline results: **88.88%** accuracy on underrepresented classes of CIC-IDS-2017 with FedGRAA, and **99.57%** phishing-detection accuracy from 9 optimized lexical features.",
     ],
   },
 ];
 
-export const PUBLICATIONS = [
+export const PUBLICATION_GROUPS = [
   {
-    authors: ["Krishna Yadav", "Dhruv Chawla", "Shishiranjan Thakur", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
-    title: "Verifying the Verifier: Agreement with Human Reviewers Does Not Measure the Validity of LLM-Generated Reviews",
-    venue: "AI4Science, NeurIPS 2026",
-    link: "https://sagitra.com/papers/verifying-the-verifier.pdf",
+    group: "Conference Papers",
+    items: [
+      {
+        authors: ["Krishna Yadav", "Dhruv Chawla", "Shishiranjan Thakur", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
+        title: "Verifying the Verifier: Agreement with Human Reviewers Does Not Measure the Validity of LLM-Generated Reviews",
+        venue: "AI4Science, NeurIPS 2026",
+        link: "https://sagitra.com/papers/verifying-the-verifier.pdf",
+      },
+      {
+        authors: ["Krishna Yadav", "Varala Nandu Swapnik", "Dhruv Chawla", "et al."],
+        title: "Overcoming Data Skew: Adaptive Federated Reparameterization in Edge Intelligence",
+        venue: "INFOCOM IEILM 2025",
+        link: "https://drive.google.com/file/d/1iZ1x_F4uB-7BasyZYrpNIFwKCrztsbJv/view?usp=sharing",
+      },
+      {
+        authors: ["Krishna Yadav", "Varala Nandu Swapnik", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
+        title: "Federated Unlearning via Subparameter Space Partitioning and Selective Freezing",
+        venue: "DATASAFE workshop, AAAI 2025",
+        link: "https://drive.google.com/file/d/1Rsh1eHz13WJzgyXGdbozvOleJQD1m4Az/view?usp=sharing",
+      },
+      {
+        authors: ["Krishna Yadav", "Harshit Chaubey", "Rajesh Sah"],
+        title: "Enhancing IoT Intrusion Detection through Vertical Federated Learning and Latent Space Mapping",
+        venue: "ml4cyber, IEEE ICDM 2024",
+        link: "https://drive.google.com/file/d/1b29dKCIKXatC_QlWFad-4MbGxDO1Wo-f/view?usp=sharing",
+      },
+    ],
   },
   {
-    authors: ["Krishna Yadav", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
-    title: "Severity Is Signal, Confidence Is Noise: Auditing the Verbalized Self-Assessments of an LLM Reviewer",
-    venue: "Under review, NeurIPS AI4Science 2026",
-    link: "https://sagitra.com/papers/severity-is-signal-confidence-is-noise.pdf",
+    group: "Journal Articles",
+    items: [
+      {
+        authors: ["Prajjwal Gupta", "Krishna Yadav", "Brij B. Gupta", "et al."],
+        title: "A Novel Data Poisoning Attack in Federated Learning based on Inverted Loss Function",
+        venue: "Computers & Security 130 (2023): 103270",
+        link: "https://drive.google.com/file/d/1IMJ1wizO1VNC1SAcrkoWCIeELcJVQIMW/view?usp=sharing",
+      },
+      {
+        authors: ["Brij B. Gupta", "Krishna Yadav", "Imran Razzak", "et al."],
+        title: "A novel approach for phishing URLs detection using lexical based machine learning",
+        venue: "Computer Communications 175 (2021): 47–57",
+        link: "https://drive.google.com/file/d/117jg_yXsCSHbpJEDi2xCc93G4cPzBzOv/view?usp=sharing",
+      },
+    ],
   },
   {
-    authors: ["Krishna Yadav", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
-    title: "Measure the Instrument First: The Standard Evaluation of LLM-Generated Reviews Fails Test–Retest Reliability",
-    venue: "Under review, NeurIPS AI4Science 2026",
-    link: "https://sagitra.com/papers/measure-the-instrument-first.pdf",
-  },
-  {
-    authors: ["Krishna Yadav", "Varala Nandu Swapnik", "Dhruv Chawla", "et al."],
-    title: "Overcoming Data Skew: Adaptive Federated Reparameterization in Edge Intelligence",
-    venue: "INFOCOM IEILM 2025",
-    link: "https://drive.google.com/file/d/1iZ1x_F4uB-7BasyZYrpNIFwKCrztsbJv/view?usp=sharing",
-  },
-  {
-    authors: ["Krishna Yadav", "Varala Nandu Swapnik", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
-    title: "Federated Unlearning via Subparameter Space Partitioning and Selective Freezing",
-    venue: "DATASAFE workshop, AAAI 2025",
-    link: "https://drive.google.com/file/d/1Rsh1eHz13WJzgyXGdbozvOleJQD1m4Az/view?usp=sharing",
-  },
-  {
-    authors: ["Krishna Yadav", "Harshit Chaubey", "Rajesh Sah"],
-    title: "Enhancing IoT Intrusion Detection through Vertical Federated Learning and Latent Space Mapping",
-    venue: "ml4cyber, IEEE ICDM 2024",
-    link: "https://drive.google.com/file/d/1b29dKCIKXatC_QlWFad-4MbGxDO1Wo-f/view?usp=sharing",
-  },
-  {
-    authors: ["Prajjwal Gupta", "Krishna Yadav", "Brij B. Gupta", "et al."],
-    title: "A Novel Data Poisoning Attack in Federated Learning based on Inverted Loss Function",
-    venue: "Computers & Security 130 (2023): 103270",
-    link: "https://drive.google.com/file/d/1IMJ1wizO1VNC1SAcrkoWCIeELcJVQIMW/view?usp=sharing",
-  },
-  {
-    authors: ["Brij B. Gupta", "Krishna Yadav", "Imran Razzak", "et al."],
-    title: "A novel approach for phishing URLs detection using lexical based machine learning",
-    venue: "Computer Communications 175 (2021): 47–57",
-    link: "https://drive.google.com/file/d/117jg_yXsCSHbpJEDi2xCc93G4cPzBzOv/view?usp=sharing",
+    group: "Preprints",
+    items: [
+      {
+        authors: ["Krishna Yadav", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
+        title: "Severity Is Signal, Confidence Is Noise: Auditing the Verbalized Self-Assessments of an LLM Reviewer",
+        venue: "Under review, NeurIPS AI4Science 2026",
+        link: "https://sagitra.com/papers/severity-is-signal-confidence-is-noise.pdf",
+      },
+      {
+        authors: ["Krishna Yadav", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
+        title: "Measure the Instrument First: The Standard Evaluation of LLM-Generated Reviews Fails Test–Retest Reliability",
+        venue: "Under review, NeurIPS AI4Science 2026",
+        link: "https://sagitra.com/papers/measure-the-instrument-first.pdf",
+      },
+    ],
   },
 ];
 

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import {
   PROFILE, HIGHLIGHTS, NAV, EXPERIENCE, RESEARCH,
-  PUBLICATIONS, SKILLS, AWARDS, EDUCATION,
+  PUBLICATION_GROUPS, SKILLS, AWARDS, EDUCATION,
 } from "@/lib/content";
 
 // lucide-react no longer ships brand icons; inline the two we need.
@@ -52,7 +52,7 @@ function useTheme() {
       try {
         localStorage.setItem("portfolio-theme", next ? "dark" : "light");
       } catch {
-        /* private mode / blocked storage — theme still applies for this visit */
+        /* private mode or blocked storage; theme still applies for this visit */
       }
       return next;
     });
@@ -222,7 +222,7 @@ export default function PortfolioPage() {
         {/* ── Bio ── */}
         <div style={{ marginTop: 36, fontSize: 15, lineHeight: 1.75, color: "var(--ink-2)", display: "flex", flexDirection: "column", gap: 16 }}>
           <p style={{ margin: 0 }}>
-            I build AI systems that run in production — multi-agent pipelines, RAG, and federated
+            I build AI systems that run in production: multi-agent pipelines, RAG, and federated
             learning. I have been the first AI engineer on the ground twice, at{" "}
             <a href="https://sagitra.com" className="plink" target="_blank" rel="noopener noreferrer">Sagitra</a> and
             at <a href="https://polkassembly.io" className="plink" target="_blank" rel="noopener noreferrer">Polkassembly</a>,
@@ -232,7 +232,7 @@ export default function PortfolioPage() {
             I care about measuring what I build, not just shipping it. Benchmarking our multi-agent
             reviewer against the field-standard baseline produced{" "}
             <strong style={{ color: "var(--ink)", fontWeight: 600 }}>~63% more distinct review points</strong> per
-            paper and 20% lower score-prediction error — accepted at <em>NeurIPS AI4Science 2026</em>. Alongside
+            paper and 20% lower score-prediction error, work accepted at <em>NeurIPS AI4Science 2026</em>. Alongside
             that I research federated learning and AI security, published at <em>AAAI</em>, <em>INFOCOM</em>,
             and <em>IEEE ICDM</em> with 600+ citations
             (<a href={PROFILE.scholar} className="plink" target="_blank" rel="noopener noreferrer">Google Scholar</a>).
@@ -249,38 +249,49 @@ export default function PortfolioPage() {
         {RESEARCH.map((e) => <EntryRow key={e.org} {...e} where={e.where} />)}
 
         {/* ── Publications ── */}
-        <SectionHeader id="publications">Selected Publications</SectionHeader>
-        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-          {PUBLICATIONS.map((p) => (
-            <div key={p.title} style={{ fontSize: 13.5, lineHeight: 1.65, color: "var(--ink-3)" }}>
-              {p.authors.map((a, i) => (
-                <span key={a + i}>
-                  {i > 0 && ", "}
-                  {a === "Krishna Yadav"
-                    ? <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{a}</strong>
-                    : a}
-                </span>
-              ))}
-              {". "}
-              <a
-                href={p.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "var(--ink-2)", textDecoration: "underline", textDecorationColor: "color-mix(in oklab, var(--accent) 40%, transparent)", textUnderlineOffset: 3 }}
-              >
-                {p.title}
-              </a>
-              {". "}
-              <em>{p.venue}</em>
-              <a href={p.link} target="_blank" rel="noopener noreferrer" title="Open paper" style={{ color: "var(--accent)", display: "inline-flex", verticalAlign: "-2px", marginLeft: 7 }}>
-                <FileText size={13} />
-              </a>
+        <SectionHeader id="publications">Publications</SectionHeader>
+        {PUBLICATION_GROUPS.map((g) => (
+          <div key={g.group} style={{ marginBottom: 30 }}>
+            <div style={{
+              fontSize: 11.5, fontWeight: 600, letterSpacing: "0.08em",
+              textTransform: "uppercase", color: "var(--ink-4)",
+              paddingBottom: 9, marginBottom: 15, borderBottom: "1px solid var(--rule)",
+            }}>
+              {g.group}
             </div>
-          ))}
-        </div>
-        <div style={{ marginTop: 18, fontSize: 13 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+              {g.items.map((p) => (
+                <div key={p.title} style={{ fontSize: 13.5, lineHeight: 1.65, color: "var(--ink-3)" }}>
+                  {p.authors.map((a, i) => (
+                    <span key={a + i}>
+                      {i > 0 && ", "}
+                      {a === "Krishna Yadav"
+                        ? <strong style={{ color: "var(--ink)", fontWeight: 600 }}>{a}</strong>
+                        : a}
+                    </span>
+                  ))}
+                  {". "}
+                  <a
+                    href={p.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--ink-2)", textDecoration: "underline", textDecorationColor: "color-mix(in oklab, var(--accent) 40%, transparent)", textUnderlineOffset: 3 }}
+                  >
+                    {p.title}
+                  </a>
+                  {". "}
+                  <em>{p.venue}</em>
+                  <a href={p.link} target="_blank" rel="noopener noreferrer" title="Open paper" style={{ color: "var(--accent)", display: "inline-flex", verticalAlign: "-2px", marginLeft: 7 }}>
+                    <FileText size={13} />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div style={{ marginTop: 4, fontSize: 13 }}>
           <a href={PROFILE.scholar} className="plink" target="_blank" rel="noopener noreferrer">
-            Full publication list on Google Scholar →
+            Full publication list on Google Scholar &rarr;
           </a>
         </div>
 

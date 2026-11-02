@@ -24,7 +24,7 @@ Experience bullets support `**bold**` markers, rendered by the `RichText` helper
 
 | What | Where |
 |---|---|
-| Résumé PDF | Drop the file at `public/krishna-yadav-cv.pdf` (the `Résumé` button points there) |
+| Résumé PDF | Source is `resume/krishna-yadav-cv.tex`. Run `npm run cv` to rebuild and copy it into `public/` (needs a LaTeX toolchain). |
 | Portrait | Replace `public/krishna.png` (square, ~400×400) |
 | Phone number | Not published by default — add a field to `PROFILE` and render it next to `location` if you want it public |
 | Canonical URL for OG tags | `NEXT_PUBLIC_SITE_URL` env var, or the fallback in `src/app/layout.tsx` |

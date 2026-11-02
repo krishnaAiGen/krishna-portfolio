@@ -1,0 +1,269 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape Krishna Yadav} \\
+    \small +91-8679075407 $|$ \href{mailto:krishna.nitkkr1@gmail.com}{\underline{krishna.nitkkr1@gmail.com}} $|$
+    \href{https://github.com/krishnaAiGen}{\underline{github.com/krishnaAiGen}} $|$
+    \href{https://scholar.google.com/citations?user=y6-LtiIAAAAJ}{\underline{Google Scholar}} \\
+    \small E-112, Sector-56, Gurgaon, India
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Professional Summary}
+\small{AI Researcher and Founding AI Engineer with \textbf{4+ years} of experience in multi-agent systems, RAG, and Federated Learning. Published in \textbf{AAAI, INFOCOM, and ICDM} with \textbf{600+ citations}. Built enterprise-grade AI systems on Polkadot, achieving 2--8$\times$ performance gains and transforming blockchain governance into an AI-first ecosystem.}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {NIT Kurukshetra}{Aug 2018 -- May 2022}
+      {B.Tech Computer Engineering}{India}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Professional Experience}\resumeSubHeadingListStart
+ \resumeSubheading
+       {Sagitra \href{https://Sagitra.com}{\raisebox{-0.1ex}{}}}{April 2026 -- Present}
+    {Founding AI Engineer}{Remote}
+  \resumeItemListStart
+
+ \resumeItem{\textbf{Multi-agent peer-review pipeline:} Built a 4-specialist-reviewer + meta-reviewer pipeline with venue-aware RAG over 25+ benchmark papers, delivering a full paper review in \textbf{under 5 min} with inline citations; multi-model routing via OpenRouter (automatic fallbacks), with long jobs offloaded to an ARQ/Redis worker queue (abortable, restart-safe).}
+
+    \resumeItem{\textbf{Head-to-head reviewer benchmark:} Benchmarked the multi-agent reviewer against the field-standard single-agent baseline (Liang et al.) on 50 ICLR submissions, same base model: $\sim$63\% more distinct review points per paper and \textbf{20\% lower paper-score prediction error} (MAE 0.90 vs 1.13); \textbf{ paper accepted at NeurIPS AI4Science 2026(Conference Rank: A*)}. \href{https://sagitra.com/papers/verifying-the-verifier.pdf}{\textcolor{blue}{[Paper]}}}
+    \resumeItem{\textbf{Evaluation-reliability research:} Showed the standard LLM-review eval fails test--retest reliability (single-pass F1 swings flip the ``winner'' on \textbf{55\% of papers}); built a 3-run consensus protocol raising measurement reliability (ICC) to \textbf{0.88} \href{https://sagitra.com/papers/severity-is-signal-confidence-is-noise.pdf}{\textcolor{blue}{[Paper]}} \href{https://sagitra.com/papers/measure-the-instrument-first.pdf}{\textcolor{blue}{[Paper]}}}
+
+\resumeItem{\textbf{Real-time collaborative LaTeX editor + agentic AI co-author:} Shipped a production full-stack platform concurrent multi-user editing via \textbf{Yjs CRDTs} over WebSockets, plus an in-editor AI co-author combining a \textbf{ReAct agent loop} for interactive edits with an \textbf{LLMCompiler-style parallel planner} that turns one prompt into a DAG of concurrent edit tasks for deep, document-wide revisions across long papers.}
+
+\resumeItem{\textbf{Cross-encoder RAG ``Ask-with-AI'' assistant:} Built a two-stage retrieval pipeline, embedding-based candidate retrieval followed by \textbf{cross-encoder reranking} delivering grounded, citation-backed Q\&A over papers and project documents, with per-source attribution to curb hallucination.}
+
+    \resumeItem{\textbf{Cost-efficient AI editing ($\sim$45$\times$):} Cut editing cost \textbf{$\sim$45$\times$} by replacing full-file rewrites on heavy models (Claude Sonnet) with a tolerant unified-diff apply format on cheap open-source models (DeepSeek), hitting a $\sim$98\% first-try apply rate with the remainder auto-recovered by a 4-tier fallback matcher.}
+
+\resumeItem{\textbf{\textbf{Production hardening}:} async FastAPI with SSE + WebSocket streaming on \textbf{HTTP/2}; killed DB deadlocks via advisory-lock and connection-pool fixes plus a self-healing \textbf{60s idle-in-transaction} guard; Redis-backed rate limiting; load-tested under concurrent streaming; typewriter-paced rendering that \textbf{removed UI freezes under high-frequency token streams}.}
+    \resumeItem{\textbf{Observability \& CI/CD:} LangSmith for end-to-end LLM trace visibility and Sentry for real-time production error monitoring; GitHub Actions CI/CD with automated Docker builds deploying to AWS (EC2 / RDS / S3) behind Nginx for zero-downtime delivery.}
+
+    \resumeItem{\textbf{Stack:} Next.js / React / TypeScript, Yjs (CRDT), FastAPI / Python, PostgreSQL (SQLAlchemy + Alembic), Redis, ARQ, AWS (EC2 / RDS / S3), Nginx, Docker, OpenRouter (DeepSeek / Claude / Gemini), Razorpay, LangSmith, Sentry, GitHub Actions.}
+  \resumeItemListEnd
+
+    \resumeSubheading
+      {Polkassembly}{May 2024 -- November 2025}
+      {Founding AI Engineer}{Singapore(Remote)}
+      \resumeItemListStart
+        \resumeItem{\textbf{Polkassembly AI Chatbot}:} Led a team of three to develop an enterprise-grade conversational AI for the
+        Polkadot blockchain ecosystem. Designed and implemented a
+        \textbf{Retrieval-Augmented Generation (RAG)} system with \textbf{hybrid BM25 + semantic retrieval} for high-precision document search,
+        persistent conversation memory, intelligent web search fallbacks, integrated
+        \textbf{guardrails} for safety and reliability, a \textbf{text-to-SQL} pipeline
+        enabling natural language queries over on-chain data, a \textbf{deep thinking mode} with extended chain-of-thought reasoning, and a \textbf{ReAct loop} for dynamic tool selection and multi-step reasoning. Leveraged
+        \textbf{Small Language Models (SLMs)} to achieve a \textbf{2$\times$} reduction in overall response time.
+
+         \resumeItem{\textbf{Performance Optimization:} Developed GPU-accelerated controllers for constrained LLM output generation, achieving \textbf{3X reduction in conversational turns} and \textbf{2X improvement in token utilization} across LLAMA 7B, Mistral 7B, and Phi3 models \href{https://drive.google.com/file/d/1wpatX0Je_yg8DXgANNjHuPH-D7s-hZ8t/view?usp=sharing}{\textcolor{blue}{[Paper]}}}
+
+           \resumeItem{\textbf{Cross-Platform AI Engagement:} \textbf{Built and scaled a multi-platform AI chatbot with 10+ personas using GPT-4, Grok, and Mem0}, featuring intelligent message triage, vector-based personality matching, and real-time data integration. Enabled custom character creation and deployed across Telegram, Slack, Instagram, and WhatsApp, boosting user engagement by \textbf{60\%}.}
+
+\resumeItem{\textbf{Product Innovation:} Architected and deployed an autonomous multi-agent delegate system for Polkassembly governance, featuring an integrated chat platform that enabled \textbf{informed decision-making for proposal voting}, \textbf{improved proposal success rates by 40\%}, and \textbf{reduced manual effort by 4$\times$}.}
+
+\resumeItem{\textbf{Data Pipeline Development:} Implemented an end-to-end automated sentiment analysis pipeline by scraping \textbf{6,000+ crypto news articles} and \textbf{fine-tuning BERT}, achieving \textbf{77\% prediction accuracy}, and integrated the \textbf{Binance API} to execute and test algorithmic trading strategies based on model outputs.}
+
+\resumeItem {\textbf{R\&D and Knowledge Leadership:} Led internal research discussions and knowledge sessions on
+\textbf{multi-agent systems}, \textbf{Transformers}, \textbf{LLMs}, and \textbf{SLMs}, fostering technical innovation
+and cross-team learning. Conducted independent \textbf{R\&D activities} including academic paper reviews,
+brainstorming next-generation \textbf{memory architectures}, and designing scalable \textbf{AI infrastructure}.
+Delivered technical talks and workshops on \textbf{Federated Learning}, \textbf{LLM optimization}, and
+\textbf{AI-agentic architectures}, transforming the blockchain-based team into an \textbf{AI-first organization}.}
+
+ \resumeItem{\textbf{Observability \& CI/CD:} Integrated \textbf{LangSmith} for full LangChain trace visibility across RAG and agent pipelines, and \textbf{Sentry} for backend error tracking and alerting in production; established \textbf{GitHub Actions CI/CD} with automated testing and Docker-based deployment to AWS EC2, enabling reliable continuous delivery across all AI services.}
+
+ \resumeItem{Tech Stack:\textbf{ RAG, BM25 + Semantic Retrieval, ReAct, Fine tuning, PostgreSQL, Firebase, Multi-agentic system, Graph Memory, Langchain, NextJS, AWS EC2, S3, DynamoDB, Ollama, OCR, LangSmith, Sentry, GitHub Actions.}}
+
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Zyod}{Dec 2023 -- May 2024}
+      {Machine Learning Engineer}{Gurgaon, India}
+      \resumeItemListStart
+        \resumeItem{\textbf{Computer Vision System:} Developed production-ready image search engine processing \textbf{18,000+ images} using ResNet-50 architecture for feature extraction, enabling real-time similarity matching with \textbf{95\% accuracy}}
+        \resumeItem{\textbf{Large-Scale Data Processing:} Engineered robust data pipeline scraping and processing \textbf{400K+ images} from major e-commerce platforms, building custom CNN model for real-time attribute extraction achieving \textbf{83\% accuracy across 50+ features}}
+        \resumeItem{\textbf{Algorithm Optimization:} Implemented tree-based image retrieval algorithms, \textbf{reducing inference time by 8X} while maintaining recommendation accuracy, enabling sub-second response times}
+        \resumeItem{\textbf{Machine Learning Innovation:} Developed k-means clustering model for fabric and style differentiation using advanced distance metrics, \textbf{improving product categorization accuracy by 25\%}}
+        \resumeItem{\textbf{Deployment \& CI/CD:} Implemented \textbf{GitHub Actions CI/CD} pipeline for automated model retraining, validation, and containerized deployment via Docker, ensuring reproducible builds and reducing manual deployment overhead across computer vision services.}
+        \resumeItem{\textbf{Industry Recognition:} Awarded \textbf{Best Use of AI Technology at IREC Awards 2024} for developing innovative AI solutions that transformed e-commerce product discovery}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Clearwater Analytics}{June 2022 -- November 2023}
+      {Software Engineer}{Noida, India}
+      \resumeItemListStart
+        \resumeItem{\textbf{Software Quality Enhancement:} Led comprehensive testing initiative for Project Phoebe, writing extensive unit tests that \textbf{increased code coverage from 30\% to 81\%} across \textbf{7,000+ lines of code}, significantly improving system reliability}
+        \resumeItem{\textbf{Cross-Functional Collaboration:} Collaborated with product, engineering, and business teams on critical financial data analytics and reporting systems, \textbf{reducing report generation time by 50\%}}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------RESEARCH EXPERIENCE-----------
+\section{Research Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Secure and Artificial Intelligence Lab (SAI Lab)}{June 2021 -- Present(Remote, Taiwan)}
+      {Principal Researcher}{}
+      \resumeItemListStart
+        \resumeItem{\textbf{Adaptive Federated Reparameterization (Published at INFOCOM IEILM 2025, Conference Rank A*):} Developed FedGRAA framework with dynamic client weight adjustment achieving 88.88\% accuracy for underrepresented classes on CIC-IDS-2017 dataset, outperforming FedAvg and static methods \href{https://drive.google.com/file/d/1iZ1x_F4uB-7BasyZYrpNIFwKCrztsbJv/view?usp=sharing}{\textcolor{blue}{[Paper]}}}
+        \resumeItem{\textbf{Vertical Federated Learning (Published at IEEE ICDM 2024, Conference Rank A*):} Designed autoencoder-based solution for feature space unification addressing system heterogeneity in federated environments using hard parameter sharing \href{https://drive.google.com/file/d/1b29dKCIKXatC_QlWFad-4MbGxDO1Wo-f/view?usp=sharing}{\textcolor{blue}{[Paper]}}}
+        \resumeItem{\textbf{Federated Machine Unlearning (Accepted at AAAI 2025 DATASAFE Workshop, Conference Rank A*):} Created novel approach for targeted class unlearning through neural network parameter partitioning, eliminating need for full model retraining \href{https://drive.google.com/file/d/1Rsh1eHz13WJzgyXGdbozvOleJQD1m4Az/view?usp=sharing}{\textcolor{blue}{[Paper]}}}
+        \resumeItem{\textbf{Data Poisoning Attack Framework (Published in Computers \& Security, IF = 5.6):} Developed inverted loss function attack methodology for generating adversarial gradients in federated learning systems \href{https://drive.google.com/file/d/1IMJ1wizO1VNC1SAcrkoWCIeELcJVQIMW/view?usp=sharing}{\textcolor{blue}{[Paper]}}}
+        \resumeItem{\textbf{Cybersecurity (Published in Computer Communications, IF = 5.0):} Created lexical-based phishing detection system achieving 99.57\% accuracy with Random Forest classifier using 9 optimized features \href{https://drive.google.com/file/d/117jg_yXsCSHbpJEDi2xCc93G4cPzBzOv/view?usp=sharing}{\textcolor{blue}{[Paper]}}}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Selected Publications \href{https://scholar.google.com/citations?user=y6-LtiIAAAAJ}{\textcolor{blue}{[Google Scholar Profile]}}}
+  \begin{itemize}[leftmargin=0.15in, itemsep=0pt, parsep=0pt, topsep=0pt]
+
+    \item \textbf{Krishna Yadav}, Dhruv Chawla, Shishiranjan Thakur, Kwok Tai Chui, Brij Bhooshan Gupta. ``Verifying the Verifier: Agreement with Human Reviewers Does Not Measure the Validity of LLM-Generated Reviews.'' \textbf{AI4Science NeurIPS 2026}.
+
+    \item\small{\textbf{Krishna Yadav}, Harshit Chaubey, Rajesh Sah. "Enhancing IoT Intrusion Detection through Vertical Federated Learning and Latent Space Mapping." \textit{ml4cyber at IEEE ICDM 2024}}
+
+    \item\small{\textbf{Krishna Yadav}, Varala Nandu Swapnik, Kwok Tai Chui, Brij Bhooshan Gupta. "Federated Unlearning via Subparameter Space Partitioning and Selective Freezing." \textit{DATASAFE workshop at AAAI 2025}}
+
+    \item\small{\textbf{Krishna Yadav}, Varala Nandu Swapnik, Dhruv Chawla, et al. "Overcoming Data Skew: Adaptive Federated Reparameterization in Edge Intelligence." \textit{INFOCOM IEILM 2025}}
+
+    \item\small{Gupta, Prajjwal, \textbf{Krishna Yadav}, Brij B. Gupta, et al. "A Novel Data Poisoning Attack in Federated Learning based on Inverted Loss Function." \textit{Computers \& Security} 130 (2023): 103270}
+
+    \item\small{Gupta, Brij B., \textbf{Krishna Yadav}, Imran Razzak, et al. "A novel approach for phishing URLs detection using lexical based machine learning." \textit{Computer Communications} 175 (2021): 47-57}
+  \end{itemize}
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Machine Learning \& AI}{: Deep Learning, Federated Learning, Computer Vision, Natural Language Processing, Reinforcement Learning, Generative AI, Large Language Models (LLMs), Multi-Agent Systems, Transfer Learning, Fine-tuning, RLHF } \\
+     \vspace{1mm}
+     \textbf{Programming Languages}{: Python, TypeScript, Java, SQL} \\
+     \vspace{1mm}
+     \textbf{ML Frameworks \& Libraries}{: TensorFlow, PyTorch, Scikit-Learn, Keras, Hugging Face, Flask, FastAPI, Transformers, LangChain, LangGraph, LlamaIndex, OpenAI API, Anthropic Claude API, Ollama} \\
+     \vspace{1mm}
+     \textbf{LLM \& GenAI Tools}{: OpenAI GPT-4, Claude, Llama, Mistral, Gemini, Ollama, LangChain, LangGraph, Hugging Face Hub, LoRA, QLoRA} \\
+     \vspace{1mm}
+     \textbf{Vector Databases \& RAG}{: ChromaDB, Pinecone, RAG Architecture, Embedding Models, Retrieval Augmented Generation} \\
+     \vspace{1mm}
+     \textbf{Cloud \& DevOps}{: AWS (EC2, S3, Lambda, SageMaker), Google Cloud Platform (Vertex AI), Docker, Git, CI/CD, MLOps, MLflow, Kubeflow, GitHub Actions} \\
+     \vspace{1mm}
+     \textbf{Observability \& Monitoring}{: LangSmith (LangChain tracing), Sentry (error monitoring \& alerting), Prometheus, Grafana} \\
+     \vspace{1mm}
+     \textbf{Databases \& Tools}{: PostgreSQL, Firebase, DynamoDB, Jupyter, PyCharm, VS Code, Linux} \\
+     \vspace{1mm}
+     \textbf{Specialized AI Skills}{: Prompt Engineering, Few-Shot Learning, Retrieval Augmented Generation (RAG), Model Compression, Quantization, Distributed Computing, API Development, Web Scraping, A/B Testing, Statistical Analysis} \\
+     \vspace{1mm}
+     \textbf{Web3 \& Blockchain}{: DeFi, NFTs, Crypto Trading APIs, Blockchain Analytics} \\
+    }}
+ \end{itemize}
+
+%-----------AWARDS-----------
+\section{Honors \& Awards}
+  \begin{itemize}[leftmargin=0.15in, itemsep=0pt, parsep=0pt, topsep=0pt]
+    \item\small{Session Chair - INFOCOM IEILM Workshop 2025, served as session chair for federated learning and edge intelligence track \href{https://infocom2025.ieee-infocom.org/2nd-workshop-integrating-edge-intelligence-and-large-model-next-generation-networks-ieilm-program}{\textcolor{blue}{[Link]}}}
+
+    \item {Reviewer for NeurIPS 2026 Workshops.}
+
+    \item\small{Honourable Mention - Solana and Crossmint Hackathon for developing MCP server during hackathon \href{https://x.com/sendaifun/status/1902788136117407948}{\textcolor{blue}{[Link]}}}
+
+    \item\small{Multi-Agent Delegation System Award - Awarded USD 5,000 for developing autonomous delegation system}
+
+    \item\small{Best Use of AI Technology - IREC Awards 2024 for developing advanced AI solutions at Zyod \href{https://www.linkedin.com/feed/update/urn:li:activity:7196041616229376000/}{\textcolor{blue}{[Link]}}}
+
+    \item\small{First Student Publication Recognition - Honored by NIT Kurukshetra Computer Engineering department for being the first student from 2018-2022 batch to publish a peer-reviewed journal paper indexed in SCI}
+  \end{itemize}
+
+\end{document}

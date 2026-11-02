@@ -14,7 +14,7 @@ export const PROFILE = {
 
 export const HIGHLIGHTS = [
   { value: "4+ yrs", label: "Building production AI" },
-  { value: "500+", label: "Citations" },
+  { value: "600+", label: "Citations" },
   { value: "~45×", label: "AI editing cost cut" },
   { value: "A*", label: "AAAI · INFOCOM · ICDM · NeurIPS" },
 ];
@@ -36,16 +36,12 @@ export const EXPERIENCE = [
     where: "Remote",
     when: "April 2026 – Present",
     bullets: [
-      "**Multi-agent peer-review pipeline:** 4 specialist reviewers + a meta-reviewer over venue-aware RAG across 25+ benchmark papers, returning a full review with inline citations in under 5 minutes. Multi-model routing through OpenRouter with automatic fallbacks; long jobs offloaded to an abortable, restart-safe ARQ/Redis worker queue.",
-      "**Head-to-head reviewer benchmark:** Benchmarked the multi-agent reviewer against the field-standard single-agent baseline (Liang et al.) on 50 ICLR submissions on the same base model — ~63% more distinct review points per paper and 20% lower paper-score prediction error (MAE 0.90 vs 1.13). Accepted at NeurIPS AI4Science 2026.",
-      "**Evaluation-reliability research:** Showed the standard LLM-review evaluation fails test–retest reliability — single-pass F1 swings flip the \"winner\" on 55% of papers — then built a 3-run consensus protocol that raised measurement reliability (ICC) to 0.88.",
-      "**Real-time collaborative LaTeX editor with an agentic AI co-author:** Shipped a production full-stack platform with concurrent multi-user editing via Yjs CRDTs over WebSockets, plus an in-editor co-author combining a ReAct agent loop for interactive edits with an LLMCompiler-style parallel planner that turns one prompt into a DAG of concurrent edit tasks for document-wide revisions.",
-      "**Cross-encoder RAG assistant:** Two-stage retrieval — embedding-based candidate recall followed by cross-encoder reranking — delivering grounded, citation-backed Q&A over papers and project documents with per-source attribution to curb hallucination.",
-      "**Cost-efficient AI editing (~45×):** Cut editing cost ~45× by replacing full-file rewrites on heavy models with a tolerant unified-diff apply format on cheap open-source models, hitting a ~98% first-try apply rate with the remainder auto-recovered by a 4-tier fallback matcher.",
-      "**Production hardening:** async FastAPI with SSE + WebSocket streaming over HTTP/2; eliminated DB deadlocks via advisory-lock and connection-pool fixes plus a self-healing 60s idle-in-transaction guard; Redis-backed rate limiting; load-tested under concurrent streaming; typewriter-paced rendering that removed UI freezes under high-frequency token streams.",
-      "**Observability & CI/CD:** LangSmith for end-to-end LLM trace visibility, Sentry for production error monitoring, GitHub Actions CI/CD with automated Docker builds deploying to AWS (EC2/RDS/S3) behind Nginx for zero-downtime delivery.",
+      "Built a **multi-agent peer-review pipeline** — 4 specialist reviewers plus a meta-reviewer over venue-aware RAG — returning a full, citation-grounded paper review in **under 5 minutes**.",
+      "Benchmarked it against the field-standard single-agent baseline on 50 ICLR submissions: **~63% more distinct review points** per paper and **20% lower score-prediction error**. Accepted at NeurIPS AI4Science 2026.",
+      "Shipped a **real-time collaborative LaTeX editor** with an agentic AI co-author — Yjs CRDTs over WebSockets, plus a ReAct loop for interactive edits and a parallel planner for document-wide revisions.",
+      "Cut AI editing cost **~45×** by replacing full-file rewrites on frontier models with a tolerant unified-diff format on open-source models, at a ~98% first-try apply rate.",
     ],
-    stack: "Next.js · React · TypeScript · Yjs (CRDT) · FastAPI · Python · PostgreSQL (SQLAlchemy + Alembic) · Redis · ARQ · AWS · Nginx · Docker · OpenRouter · LangSmith · Sentry · GitHub Actions",
+    stack: "Next.js · TypeScript · Yjs · FastAPI · PostgreSQL · Redis · AWS · Docker · OpenRouter · LangSmith",
   },
   {
     org: "Polkassembly",
@@ -54,14 +50,11 @@ export const EXPERIENCE = [
     where: "Singapore (Remote)",
     when: "May 2024 – November 2025",
     bullets: [
-      "**Enterprise conversational AI:** Led a team of three building production conversational AI for the Polkadot ecosystem — a RAG system with hybrid BM25 + semantic retrieval, persistent conversation memory, web-search fallbacks, safety guardrails, a text-to-SQL pipeline for natural-language queries over on-chain data, an extended chain-of-thought \"deep thinking\" mode, and a ReAct loop for dynamic tool selection. Small Language Models cut overall response time 2×.",
-      "**Performance optimization:** Built GPU-accelerated controllers for constrained LLM output generation — a 3× reduction in conversational turns and 2× better token utilization across LLaMA 7B, Mistral 7B, and Phi-3.",
-      "**Cross-platform AI engagement:** Built and scaled a multi-platform chatbot with 10+ personas on GPT-4, Grok, and Mem0, featuring message triage, vector-based personality matching, and real-time data integration. Deployed across Telegram, Slack, Instagram, and WhatsApp; engagement up 60%.",
-      "**Autonomous multi-agent delegate system:** Architected and shipped an autonomous delegate system for Polkassembly governance with an integrated chat platform, enabling informed proposal voting — proposal success rates up 40%, manual effort down 4×.",
-      "**Data pipeline:** End-to-end automated sentiment pipeline scraping 6,000+ crypto news articles and fine-tuning BERT to 77% prediction accuracy, integrated with the Binance API to execute and backtest algorithmic trading strategies.",
-      "**R&D and technical leadership:** Led internal research sessions on multi-agent systems, Transformers, LLMs, and SLMs; ran independent R&D on memory architectures and scalable AI infrastructure; delivered talks and workshops on federated learning, LLM optimization, and agentic architectures — moving a blockchain-first team to an AI-first one.",
+      "Led a team of three building **production conversational AI** for the Polkadot ecosystem: hybrid BM25 + semantic RAG, text-to-SQL over on-chain data, guardrails, and a ReAct loop. Small Language Models cut response time **2×**.",
+      "Architected an **autonomous multi-agent delegate system** for governance — proposal success rates up **40%**, manual effort down **4×**.",
+      "Built GPU-accelerated controllers for constrained LLM generation: **3× fewer conversational turns** and 2× better token utilization across LLaMA 7B, Mistral 7B, and Phi-3.",
     ],
-    stack: "RAG · BM25 + semantic retrieval · ReAct · Fine-tuning · Multi-agent systems · Graph memory · LangChain · PostgreSQL · Firebase · Next.js · AWS (EC2/S3/DynamoDB) · Ollama · LangSmith · Sentry",
+    stack: "Python · LangChain · RAG · Fine-tuning · PostgreSQL · AWS · Ollama · Sentry",
   },
   {
     org: "Zyod",
@@ -69,14 +62,10 @@ export const EXPERIENCE = [
     where: "Gurgaon, India",
     when: "December 2023 – May 2024",
     bullets: [
-      "**Computer vision system:** Production image search engine over 18,000+ images using ResNet-50 feature extraction, with real-time similarity matching at 95% accuracy.",
-      "**Large-scale data processing:** Data pipeline scraping and processing 400K+ images from major e-commerce platforms, plus a custom CNN for real-time attribute extraction at 83% accuracy across 50+ features.",
-      "**Algorithm optimization:** Tree-based image retrieval that cut inference time 8× while holding recommendation accuracy, enabling sub-second response.",
-      "**Clustering:** k-means model for fabric and style differentiation using custom distance metrics, improving product categorization accuracy 25%.",
-      "**Deployment:** GitHub Actions CI/CD for automated model retraining, validation, and containerized deployment via Docker.",
-      "Awarded **Best Use of AI Technology at the IREC Awards 2024** for AI solutions that reshaped e-commerce product discovery.",
+      "Built a production image search engine over **18,000+ images** (ResNet-50) at 95% match accuracy, with tree-based retrieval that cut inference time **8×** to sub-second.",
+      "Awarded **Best Use of AI Technology, IREC Awards 2024** for reshaping e-commerce product discovery.",
     ],
-    stack: "Python · PyTorch · ResNet-50 · CNNs · scikit-learn · Docker · GitHub Actions",
+    stack: "Python · PyTorch · ResNet-50 · CNNs · Docker",
   },
   {
     org: "Clearwater Analytics",
@@ -84,8 +73,7 @@ export const EXPERIENCE = [
     where: "Noida, India",
     when: "June 2022 – November 2023",
     bullets: [
-      "**Software quality:** Led the testing initiative for Project Phoebe, writing unit tests that raised code coverage from 30% to 81% across 7,000+ lines.",
-      "**Cross-functional delivery:** Worked with product, engineering, and business teams on financial data analytics and reporting systems, cutting report generation time 50%.",
+      "Led testing on Project Phoebe, raising code coverage from **30% to 81%** across 7,000+ lines, and cut financial report generation time **50%**.",
     ],
     stack: "Java · SQL · JUnit",
   },
@@ -98,11 +86,8 @@ export const RESEARCH = [
     where: "Remote, Taiwan",
     when: "June 2021 – Present",
     bullets: [
-      "**Adaptive federated reparameterization** (INFOCOM IEILM 2025, rank A*): the FedGRAA framework with dynamic client weight adjustment, reaching 88.88% accuracy on underrepresented classes of CIC-IDS-2017 and outperforming FedAvg and static baselines.",
-      "**Vertical federated learning** (IEEE ICDM 2024, rank A*): an autoencoder-based approach to feature-space unification that addresses system heterogeneity in federated environments through hard parameter sharing.",
-      "**Federated machine unlearning** (AAAI 2025 DATASAFE Workshop, rank A*): targeted class unlearning via neural-network parameter partitioning, removing the need for full model retraining.",
-      "**Data-poisoning attack framework** (Computers & Security, IF 5.6): an inverted-loss-function attack methodology for generating adversarial gradients in federated learning.",
-      "**Phishing detection** (Computer Communications, IF 5.0): a lexical-feature detection system reaching 99.57% accuracy with a Random Forest classifier on 9 optimized features.",
+      "Federated learning and AI security — adaptive reparameterization, vertical FL, machine unlearning, data-poisoning attacks, and phishing detection. Published at **INFOCOM**, **IEEE ICDM**, and **AAAI** workshops (all rank A*), and in *Computers & Security* (IF 5.6) and *Computer Communications* (IF 5.0).",
+      "Headline results: **88.88%** accuracy on underrepresented classes of CIC-IDS-2017 with FedGRAA, and **99.57%** phishing-detection accuracy from 9 optimized lexical features.",
     ],
   },
 ];
@@ -161,35 +146,23 @@ export const PUBLICATIONS = [
 export const SKILLS = [
   {
     group: "LLM & Agentic Systems",
-    items: "Multi-agent systems, ReAct, LLMCompiler-style parallel planning, tool calling, RAG, cross-encoder reranking, hybrid BM25 + semantic retrieval, text-to-SQL, guardrails, prompt engineering, fine-tuning, LoRA / QLoRA, RLHF, model compression & quantization",
+    items: "Multi-agent systems, ReAct, parallel planning, tool calling, RAG, cross-encoder reranking, hybrid BM25 + semantic retrieval, text-to-SQL, guardrails, fine-tuning, LoRA / QLoRA, quantization",
   },
   {
     group: "ML & Research",
-    items: "Deep learning, federated learning, computer vision, NLP, reinforcement learning, transfer learning, A/B testing, statistical analysis",
+    items: "Deep learning, federated learning, computer vision, NLP, reinforcement learning, A/B testing, statistical analysis",
   },
   {
-    group: "Languages",
-    items: "Python, TypeScript, Java, SQL",
+    group: "Languages & Frameworks",
+    items: "Python, TypeScript, Java, SQL · PyTorch, TensorFlow, Hugging Face Transformers, LangChain, LangGraph, FastAPI, Next.js, React, Yjs",
   },
   {
-    group: "Frameworks & Libraries",
-    items: "PyTorch, TensorFlow, scikit-learn, Keras, Hugging Face Transformers, LangChain, LangGraph, LlamaIndex, FastAPI, Flask, Next.js, React, Yjs (CRDT)",
+    group: "Models & Data",
+    items: "GPT-4, Claude, Gemini, LLaMA, Mistral, Phi-3, DeepSeek, OpenRouter, Ollama · PostgreSQL, Redis, ChromaDB, Pinecone, Qdrant",
   },
   {
-    group: "Models & Providers",
-    items: "OpenAI GPT-4, Anthropic Claude, Gemini, LLaMA, Mistral, Phi-3, DeepSeek, Grok, OpenRouter, Ollama",
-  },
-  {
-    group: "Data & Vector Stores",
-    items: "PostgreSQL (SQLAlchemy + Alembic), Redis, Firebase, DynamoDB, ChromaDB, Pinecone, Qdrant, embedding models",
-  },
-  {
-    group: "Infrastructure & DevOps",
-    items: "AWS (EC2, RDS, S3, Lambda, SageMaker), GCP Vertex AI, Docker, Nginx, ARQ, Celery, GitHub Actions, CI/CD, MLOps, MLflow, Kubeflow",
-  },
-  {
-    group: "Observability",
-    items: "LangSmith, Sentry, Prometheus, Grafana",
+    group: "Infrastructure",
+    items: "AWS (EC2, RDS, S3, Lambda, SageMaker), GCP Vertex AI, Docker, Nginx, ARQ, Celery, GitHub Actions, MLOps · LangSmith, Sentry, Grafana",
   },
 ];
 

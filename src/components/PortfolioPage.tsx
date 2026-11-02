@@ -222,36 +222,21 @@ export default function PortfolioPage() {
         {/* ── Bio ── */}
         <div style={{ marginTop: 36, fontSize: 15, lineHeight: 1.75, color: "var(--ink-2)", display: "flex", flexDirection: "column", gap: 16 }}>
           <p style={{ margin: 0 }}>
-            I am a <strong style={{ color: "var(--ink)", fontWeight: 600 }}>Founding AI Engineer</strong> with
-            4+ years building AI systems that run in production — multi-agent pipelines, RAG, and federated
+            I build AI systems that run in production — multi-agent pipelines, RAG, and federated
             learning. I have been the first AI engineer on the ground twice, at{" "}
             <a href="https://sagitra.com" className="plink" target="_blank" rel="noopener noreferrer">Sagitra</a> and
             at <a href="https://polkassembly.io" className="plink" target="_blank" rel="noopener noreferrer">Polkassembly</a>,
             taking each from an empty repository to a shipped, monitored product.
           </p>
           <p style={{ margin: 0 }}>
-            At Sagitra I built a multi-agent peer-review pipeline that returns a full, citation-grounded paper
-            review in under five minutes, and a real-time collaborative LaTeX editor whose AI co-author combines a
-            ReAct loop for interactive edits with an LLMCompiler-style parallel planner for document-wide
-            revisions. On the infrastructure side I cut AI editing cost{" "}
-            <strong style={{ color: "var(--ink)", fontWeight: 600 }}>~45×</strong> by moving from full-file
-            rewrites on frontier models to a tolerant unified-diff format on cheap open-source models, holding a
-            ~98% first-try apply rate.
-          </p>
-          <p style={{ margin: 0 }}>
-            I care about measuring what I build. Benchmarking our reviewer against the field-standard single-agent
-            baseline produced ~63% more distinct review points per paper and 20% lower score-prediction error —
-            work accepted at <em>NeurIPS AI4Science 2026</em>. A companion study found the standard evaluation
-            instrument itself fails test–retest reliability, which led to a 3-run consensus protocol that raised
-            measurement reliability to an ICC of 0.88.
-          </p>
-          <p style={{ margin: 0 }}>
-            Before this I led AI engineering at Polkassembly for the Polkadot ecosystem, built production
-            computer-vision systems at Zyod, and worked on financial analytics at Clearwater Analytics. I run
-            research at the Secure and Artificial Intelligence Lab on federated learning and AI security, with work
-            published at <em>AAAI</em>, <em>INFOCOM</em>, and <em>IEEE ICDM</em> and 500+ citations
+            I care about measuring what I build, not just shipping it. Benchmarking our multi-agent
+            reviewer against the field-standard baseline produced{" "}
+            <strong style={{ color: "var(--ink)", fontWeight: 600 }}>~63% more distinct review points</strong> per
+            paper and 20% lower score-prediction error — accepted at <em>NeurIPS AI4Science 2026</em>. Alongside
+            that I research federated learning and AI security, published at <em>AAAI</em>, <em>INFOCOM</em>,
+            and <em>IEEE ICDM</em> with 600+ citations
             (<a href={PROFILE.scholar} className="plink" target="_blank" rel="noopener noreferrer">Google Scholar</a>).
-            I hold a B.Tech in Computer Engineering from NIT Kurukshetra.
+            B.Tech in Computer Engineering, NIT Kurukshetra.
           </p>
         </div>
 

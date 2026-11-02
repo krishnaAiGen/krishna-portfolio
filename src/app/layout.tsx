@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Krishna Yadav — Founding AI Engineer",
   description:
-    "Founding AI Engineer with 4+ years building multi-agent systems, RAG pipelines, and federated learning in production. Published at AAAI, INFOCOM, NeurIPS AI4Science and IEEE ICDM with 500+ citations.",
+    "Founding AI Engineer with 4+ years building multi-agent systems, RAG pipelines, and federated learning in production. Published at AAAI, INFOCOM, NeurIPS AI4Science and IEEE ICDM with 600+ citations.",
   keywords: [
     "AI Engineer", "Founding AI Engineer", "Multi-Agent Systems", "RAG",
     "LLM", "Federated Learning", "Machine Learning Engineer", "Krishna Yadav",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Krishna Yadav — Founding AI Engineer",
     description:
-      "Multi-agent systems, RAG, and federated learning in production. Published at AAAI, INFOCOM, NeurIPS AI4Science and IEEE ICDM with 500+ citations.",
+      "Multi-agent systems, RAG, and federated learning in production. Published at AAAI, INFOCOM, NeurIPS AI4Science and IEEE ICDM with 600+ citations.",
     type: "profile",
     images: ["/krishna.png"],
   },

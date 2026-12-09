@@ -271,19 +271,24 @@ export default function PortfolioPage() {
                     </span>
                   ))}
                   {". "}
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: "var(--ink-2)", textDecoration: "underline", textDecorationColor: "color-mix(in oklab, var(--accent) 40%, transparent)", textUnderlineOffset: 3 }}
-                  >
-                    {p.title}
-                  </a>
-                  {". "}
-                  <em>{p.venue}</em>
-                  <a href={p.link} target="_blank" rel="noopener noreferrer" title="Open paper" style={{ color: "var(--accent)", display: "inline-flex", verticalAlign: "-2px", marginLeft: 7 }}>
-                    <FileText size={13} />
-                  </a>
+                  {p.link ? (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ color: "var(--ink-2)", textDecoration: "underline", textDecorationColor: "color-mix(in oklab, var(--accent) 40%, transparent)", textUnderlineOffset: 3 }}
+                    >
+                      {p.title}
+                    </a>
+                  ) : (
+                    <span style={{ color: "var(--ink-2)" }}>{p.title}</span>
+                  )}
+                  {p.venue ? <>{". "}<em>{p.venue}</em></> : "."}
+                  {p.link && (
+                    <a href={p.link} target="_blank" rel="noopener noreferrer" title="Open paper" style={{ color: "var(--accent)", display: "inline-flex", verticalAlign: "-2px", marginLeft: 7 }}>
+                      <FileText size={13} />
+                    </a>
+                  )}
                 </div>
               ))}
             </div>

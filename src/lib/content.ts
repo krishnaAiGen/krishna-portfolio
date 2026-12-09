@@ -94,7 +94,7 @@ export const RESEARCH = [
 
 export const PUBLICATION_GROUPS = [
   {
-    group: "Conference Papers",
+    group: "Conference and Workshop Papers",
     items: [
       {
         authors: ["Krishna Yadav", "Dhruv Chawla", "Shishiranjan Thakur", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
@@ -143,15 +143,24 @@ export const PUBLICATION_GROUPS = [
     group: "Preprints",
     items: [
       {
+        authors: ["Krishna Yadav", "Md. Abdur Razzaque", "Varsha Arya", "Brij B. Gupta", "George To Sum Ho"],
+        title: "ClusterFed: Label-Free Federated Pseudo-Labeling for Zero-Day Attack Detection in Multimedia-Enabled Consumer IoT Networks",
+        venue: "Under review, IEEE Transactions on Consumer Electronics",
+        link: "https://drive.google.com/file/d/1XH-vzyGpy6z-oHsu1p2hFYyD3oj9Ju7O/view?usp=sharing",
+      },
+      {
+        authors: ["Krishna Yadav", "et al."],
+        title: "The Communication Cost of Label-Free Learning in Federated Intrusion Detection",
+        venue: "Under review, IEEE ICC 2027",
+      },
+      {
         authors: ["Krishna Yadav", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
         title: "Severity Is Signal, Confidence Is Noise: Auditing the Verbalized Self-Assessments of an LLM Reviewer",
-        venue: "Under review, NeurIPS AI4Science 2026",
         link: "https://sagitra.com/papers/severity-is-signal-confidence-is-noise.pdf",
       },
       {
         authors: ["Krishna Yadav", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
         title: "Measure the Instrument First: The Standard Evaluation of LLM-Generated Reviews Fails Test–Retest Reliability",
-        venue: "Under review, NeurIPS AI4Science 2026",
         link: "https://sagitra.com/papers/measure-the-instrument-first.pdf",
       },
     ],

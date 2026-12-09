@@ -149,9 +149,10 @@ export const PUBLICATION_GROUPS = [
         link: "https://drive.google.com/file/d/1XH-vzyGpy6z-oHsu1p2hFYyD3oj9Ju7O/view?usp=sharing",
       },
       {
-        authors: ["Krishna Yadav", "et al."],
+        authors: ["Krishna Yadav", "Himashri Deka", "Mu-Yen Chen", "Kwok Tai Chui", "Brij B. Gupta"],
         title: "The Communication Cost of Label-Free Learning in Federated Intrusion Detection",
         venue: "Under review, IEEE ICC 2027",
+        link: "https://drive.google.com/file/d/11-acumDVMUYU1o3a27kT_jer-wDESb6e/view?usp=sharing",
       },
       {
         authors: ["Krishna Yadav", "Kwok Tai Chui", "Brij Bhooshan Gupta"],
